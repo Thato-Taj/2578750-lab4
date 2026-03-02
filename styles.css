@@ -1,7 +1,7 @@
-/* --- Global Styles --- */
+
 :root {
     --primary-color: #00d2ff;
-    --accent-color: #7fffd4; /* Your original aquamarine */
+    --accent-color: #7fffd4;
     --bg-color: #f8fafc;
     --text-color: #1e293b;
     --card-bg: #ffffff;
