@@ -1,23 +1,193 @@
-.spinner{
-    animation: spin 1s linear infinite;
-}
-@keyframes spin {
-    0% {transform: rotate(0deg);}
-    100%{transform: rotate(360deg);}    
+/* --- Global Styles --- */
+:root {
+    --primary-color: #00d2ff;
+    --accent-color: #7fffd4; /* Your original aquamarine */
+    --bg-color: #f8fafc;
+    --text-color: #1e293b;
+    --card-bg: #ffffff;
+    --error-bg: #fee2e2;
+    --error-text: #dc2626;
 }
 
-.country-card{
-    border-radius: 5px;
-    background-color: aquamarine;
-    padding: 5px;
-    margin: 2px;
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
 }
-.border-grid{
+
+header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: var(--text-color);
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+/* --- Search UI --- */
+.search-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 40px;
+    width: 100%;
+    max-width: 500px;
+}
+
+#country-input {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 50px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#country-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 210, 255, 0.1);
+}
+
+#search-btn {
+    padding: 12px 25px;
+    background-color: var(--text-color);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#search-btn:hover {
+    background-color: #334155;
+    transform: translateY(-1px);
+}
+
+#search-btn:active {
+    transform: translateY(0);
+}
+
+/* --- Loading Spinner --- */
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #e2e8f0;
+    border-top: 5px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    margin: 40px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- Country Card --- */
+.country-card {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px;
+    background-color: var(--accent-color);
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: opacity 0.3s ease;
+}
+
+.country-card img {
+    border-radius: 8px;
+    max-width: 250px;
+    height: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+}
+
+.country-card h2 {
+    font-size: 2rem;
+    margin: 10px 0;
+    color: #0f172a;
+}
+
+.country-card p {
+    font-size: 1.1rem;
+    margin: 8px 0;
+    color: #334155;
+}
+
+/* --- Border Grid --- */
+#bordering-countries h3 {
+    text-align: center;
+    width: 100%;
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: #64748b;
+}
+
+.border-grid {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+    width: 100%;
+    max-width: 700px;
 }
-.error{
-    color: red;
+
+.neighbor-item {
+    background: white;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s ease;
 }
-.hidden{
-    display: none;
+
+.neighbor-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.neighbor-item img {
+    width: 100%;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.neighbor-item p {
+    margin: 0;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+/* --- Error Styling --- */
+.error {
+    color: var(--error-text);
+    font-weight: 600;
+    background: var(--error-bg);
+    padding: 15px 25px;
+    border-radius: 12px;
+    border: 1px solid #fecaca;
+    margin: 20px 0;
+    text-align: center;
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
 }
